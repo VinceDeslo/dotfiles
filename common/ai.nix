@@ -17,12 +17,10 @@
   # symlink, so every imported file must be a sibling of CLAUDE.md in the same
   # store directory. A per-file `source = ./context/x.md` would instead copy each
   # file to its own store root path and break the imports.
-  # RTK.md is managed outside of nix, so it is linked back into $HOME.
   claudeContext = pkgs.runCommand "claude-context" {} ''
     mkdir -p $out
     cp ${./context/CLAUDE.md} $out/CLAUDE.md
     ${lib.concatMapStringsSep "\n" (f: "cp ${f} $out/${baseNameOf f}") contextFiles}
-    ln -s ${config.home.homeDirectory}/.claude/RTK.md $out/RTK.md
   '';
 
   # opencode reads each instruction file verbatim and has no `@file` import

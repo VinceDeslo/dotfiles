@@ -1,4 +1,3 @@
-@RTK.md
 @commit.md
 @language.md
 @locations.md
