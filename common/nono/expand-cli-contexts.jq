@@ -2,7 +2,7 @@ def with_context_variants($contexts):
   . as $rule
   | $rule,
     ($rule
-      | select(.argv.prefix != null)
+      | select(.argv.prefix != null and (.argv.prefix[0] | startswith("--context") | not))
       | $contexts[] as $context
       | (.argv.prefix |= ["--context", $context] + .),
         (.argv.prefix |= ["--context=" + $context] + .));

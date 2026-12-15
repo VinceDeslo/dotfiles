@@ -92,7 +92,9 @@
                 {"argv": {"prefix": ["config", "get-contexts"]}},
                 {"argv": {"prefix": ["config", "current-context"]}},
                 {"argv": {"prefix": ["config", "get-clusters"]}},
-                {"argv": {"prefix": ["config", "get-users"]}}
+                {"argv": {"prefix": ["config", "get-users"]}},
+                {"argv": {"prefix": ["--context", "orbstack"]}},
+                {"argv": {"prefix": ["--context=orbstack"]}}
               ]
             }
           }
