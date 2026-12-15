@@ -4,6 +4,7 @@
   ...
 }: let
   profilesDir = ./nono/profiles;
+  privateProfilesDir = "$HOME/repos/work/private-nono-profiles";
   expandCliContextsFilter = ./nono/expand-cli-contexts.jq;
   jq = "${pkgs.jq}/bin/jq";
   gcx = "${pkgs.gcx}/bin/gcx";
@@ -30,9 +31,24 @@ in {
     nonoProfilesDir="$HOME/.config/nono/profiles"
     if [[ ! -v DRY_RUN ]]; then
       mkdir -p "$nonoProfilesDir"
+      privateProfileNames='[]'
+      for privateProfileSource in ${privateProfilesDir}/*.json; do
+        [[ -f "$privateProfileSource" ]] || continue
+        privateProfileName=$(basename "$privateProfileSource" .json)
+        privateProfileTarget="$nonoProfilesDir/$privateProfileName.json"
+        ${jq} --argjson cliContexts "$cliContexts" -f ${expandCliContextsFilter} "$privateProfileSource" > "$privateProfileTarget.tmp"
+        rm -f "$privateProfileTarget"
+        mv "$privateProfileTarget.tmp" "$privateProfileTarget"
+        privateProfileNames=$(${jq} -nc --argjson names "$privateProfileNames" --arg name "$privateProfileName" '$names + [$name]')
+      done
       for profileSource in ${profilesDir}/*.json; do
         profileTarget="$nonoProfilesDir/$(basename "$profileSource")"
-        ${jq} --argjson cliContexts "$cliContexts" -f ${expandCliContextsFilter} "$profileSource" > "$profileTarget.tmp"
+        ${jq} --argjson cliContexts "$cliContexts" -f ${expandCliContextsFilter} "$profileSource" \
+          | if [[ "$(basename "$profileSource")" == "agent-base.json" ]]; then
+              ${jq} --argjson privateProfileNames "$privateProfileNames" '.extends = ([.extends // empty] | flatten) + $privateProfileNames'
+            else
+              cat
+            fi > "$profileTarget.tmp"
         rm -f "$profileTarget"
         mv "$profileTarget.tmp" "$profileTarget"
       done
