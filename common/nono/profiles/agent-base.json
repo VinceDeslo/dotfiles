@@ -70,7 +70,17 @@
                 {"argv": {"contains": ["--as"]}, "reason": "agents stay on the shell's current context with the shell's identity"},
                 {"argv": {"contains": ["--as-group"]}, "reason": "agents stay on the shell's current context with the shell's identity"},
                 {"argv": {"contains": ["--as-uid"]}, "reason": "agents stay on the shell's current context with the shell's identity"},
-                {"argv": {"contains": ["--raw"]}, "reason": "agents stay on the shell's current context with the shell's identity"}
+                {"argv": {"contains": ["--raw"]}, "reason": "agents stay on the shell's current context with the shell's identity"},
+                {"argv": {"prefix": ["-n"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["--namespace"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["-A"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["--all-namespaces"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["-o"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["--output"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["-l"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["--selector"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["-v"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"},
+                {"argv": {"prefix": ["--request-timeout"]}, "reason": "put the subcommand first: kubectl [--context <ctx>] <subcommand> [flags]"}
               ],
               "allow": [
                 {"argv": {"prefix": ["get"]}},
