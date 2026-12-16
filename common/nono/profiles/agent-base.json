@@ -444,6 +444,50 @@
           }
         }
       },
+      "duckdb": {
+        "from": {
+          "session": {
+            "sandbox": {
+              "fs_read": ["$HOME/.aws", "/nix/store", "$WORKDIR"],
+              "fs_write": ["$HOME/.duckdb", "$HOME/.aws/sso/cache", "$HOME/.aws/cli/cache"],
+              "unsafe_macos_seatbelt_rules": ["(allow process-exec* (subpath \"/nix/store\"))"],
+              "network": {
+                "allow_all": true
+              },
+              "environment": {
+                "allow_vars": ["HOME", "PATH", "TERM", "TMPDIR", "AWS_PROFILE", "AWS_REGION", "AWS_DEFAULT_REGION"]
+              }
+            },
+            "invocation_policy": {
+              "default": "allow",
+              "deny": [
+                {"argv": {"contains": ["-no-agent"]}, "reason": "-no-agent is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-unsigned"]}, "reason": "-unsigned is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-unredacted"]}, "reason": "-unredacted is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-ui"]}, "reason": "-ui is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-serve"]}, "reason": "-serve is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-connect"]}, "reason": "-connect is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-ascii"]}, "reason": "-ascii is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-box"]}, "reason": "-box is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-column"]}, "reason": "-column is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-csv"]}, "reason": "-csv is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-html"]}, "reason": "-html is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-json"]}, "reason": "-json is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-jsonlines"]}, "reason": "-jsonlines is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-line"]}, "reason": "-line is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-list"]}, "reason": "-list is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-markdown"]}, "reason": "-markdown is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-quote"]}, "reason": "-quote is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""},
+                {"argv": {"contains": ["-table"]}, "reason": "-table is not permitted; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\""}
+              ]
+            }
+          }
+        },
+        "intercept": [
+          {"match": {"argv": {"prefix": ["-readonly", "-agent"]}}, "action": {"type": "passthrough"}},
+          {"args": [], "action": {"type": "exec", "command": ["/bin/sh", "-c", "echo 'nono: duckdb blocked; only permitted: duckdb -readonly -agent <db-file> -c \"<sql>\"; run duckdb -readonly -agent <db-file> -c \".help agent\" to learn agent mode' >&2; exit 1"]}}
+        ]
+      },
       "gcx": {
         "from": {
           "session": {

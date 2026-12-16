@@ -2,7 +2,7 @@
   home.packages = with pkgs; [
     auth0-cli
     buf
-    duckdb
+    (callPackage ./duckdb-cli.nix {})
     grpcurl
     nats-server
     natscli
